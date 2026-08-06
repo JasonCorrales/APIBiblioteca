@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import libroRoutes from './routes/libroRoutes.js';
 import {dbConnect} from './config/db.js';
+import 'dotenv/config';
 
 const app = express();  
 app.use(cors());
@@ -12,7 +13,7 @@ try {
     // Ruta base: http://localhost:3000/libros
     app.use('/libros',libroRoutes);
 
-    const PORT = 3000;
+    const PORT = process.env.PORT;
     app.listen(PORT,()=>{
         console.log(`http://localhost:${PORT}`)
     });
