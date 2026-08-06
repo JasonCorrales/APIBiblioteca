@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
-const URL='mongodb+srv://jcorralesdb:JJf8yC79OMEBltzP@clusterc22026.yox7clu.mongodb.net/SistemaLibreria?appName=CLUSTERC22026';
+import 'dotenv/config';
 
 export const dbConnect = async ()=>{
     try{
     
-     await mongoose.connect(URL);
+     await mongoose.connect(process.env.DB_STRING);
      console.log('******* CONEXIÓN CON LA BD EXITOSA ********');
       
     }catch(error){
